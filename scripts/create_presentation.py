@@ -252,6 +252,7 @@ draw_chen_entity(slide2, "IMPACT_STATS", Inches(5.4), Inches(3.6), Inches(2.5))
 draw_chen_entity(slide2, "FOOD_BATCHES", Inches(2.2), Inches(4.9))
 draw_chen_entity(slide2, "CLAIMS", Inches(8.8), Inches(4.9), Inches(2.7))
 draw_chen_entity(slide2, "AUDIT_LOGS", Inches(5.4), Inches(6.1), Inches(2.5))
+draw_chen_entity(slide2, "ADMIN", Inches(8.8), Inches(6.1), Inches(2.7))
 
 # Page 2: Relationships (Diamonds)
 draw_chen_rel(slide2, "HAS_PROFILE", "1 : 1", Inches(5.7), Inches(2.38))
@@ -260,6 +261,7 @@ draw_chen_rel(slide2, "DONATES", "1 : N", Inches(2.5), Inches(3.6))
 draw_chen_rel(slide2, "CLAIMS_BATCH", "1 : 1 UNIQUE", Inches(5.7), Inches(4.98))
 draw_chen_rel(slide2, "DELIVERS", "1 : N", Inches(9.25), Inches(3.6))
 draw_chen_rel(slide2, "LOGS", "1 : N", Inches(5.7), Inches(5.0))
+draw_chen_rel(slide2, "MONITORS", "1 : N", Inches(7.4), Inches(6.18), Inches(1.7), Inches(0.68))
 
 # Corrected Attributes (No duplicates! Proper PK underlines! Proper weight_kg!)
 # USERS Attributes
@@ -288,16 +290,21 @@ draw_chen_attr(slide2, "meals", Inches(2.0), Inches(6.0))
 draw_chen_attr(slide2, "expiry_date", Inches(3.7), Inches(6.0))
 
 # CLAIMS Attributes (Removed status from key, added OTPs)
-draw_chen_attr(slide2, "claim_id", Inches(11.6), Inches(4.4), is_pk=True)
-draw_chen_attr(slide2, "pickup_otp", Inches(11.6), Inches(4.9))
-draw_chen_attr(slide2, "delivery_otp", Inches(11.6), Inches(5.4))
-draw_chen_attr(slide2, "status", Inches(11.6), Inches(5.9))
-draw_chen_attr(slide2, "claim_time", Inches(9.3), Inches(6.0))
+draw_chen_attr(slide2, "claim_id", Inches(11.6), Inches(4.2), is_pk=True)
+draw_chen_attr(slide2, "pickup_otp", Inches(11.6), Inches(4.7))
+draw_chen_attr(slide2, "delivery_otp", Inches(11.6), Inches(5.2))
+draw_chen_attr(slide2, "status", Inches(11.6), Inches(5.7))
+draw_chen_attr(slide2, "claim_time", Inches(9.3), Inches(4.3))
 
 # AUDIT_LOGS Attributes
-draw_chen_attr(slide2, "log_id", Inches(3.6), Inches(6.3), is_pk=True)
-draw_chen_attr(slide2, "action", Inches(8.1), Inches(6.1))
-draw_chen_attr(slide2, "timestamp", Inches(8.1), Inches(6.6))
+draw_chen_attr(slide2, "log_id", Inches(3.6), Inches(5.8), is_pk=True)
+draw_chen_attr(slide2, "action", Inches(3.6), Inches(6.3))
+draw_chen_attr(slide2, "timestamp", Inches(5.8), Inches(6.95))
+
+# ADMIN Attributes (Primary Key underlined + core attributes)
+draw_chen_attr(slide2, "admin_id", Inches(11.6), Inches(6.3), is_pk=True)
+draw_chen_attr(slide2, "admin_level", Inches(10.2), Inches(7.0))
+draw_chen_attr(slide2, "department", Inches(8.5), Inches(7.0))
 
 # ==============================================================================
 # PAGE 3: 03 / DATABASE RELATIONSHIPS (How Our Entities Connect)
@@ -322,12 +329,13 @@ p_bd.font.size = Pt(14)
 p_bd.font.color.rgb = RGBColor(30, 41, 59)
 
 # Mini Entity Nodes on Left
-m_users = draw_chen_entity(slide3, "USERS", Inches(1.2), Inches(2.3), Inches(2.0), Inches(0.6))
-m_vol = draw_chen_entity(slide3, "VOLUNTEERS", Inches(3.8), Inches(2.3), Inches(2.1), Inches(0.6))
-m_imp = draw_chen_entity(slide3, "IMPACT_STATS", Inches(2.5), Inches(3.4), Inches(2.1), Inches(0.6))
-m_batch = draw_chen_entity(slide3, "FOOD_BATCHES", Inches(1.2), Inches(4.5), Inches(2.0), Inches(0.6))
-m_claim = draw_chen_entity(slide3, "CLAIMS", Inches(3.8), Inches(4.5), Inches(2.1), Inches(0.6))
-m_log = draw_chen_entity(slide3, "AUDIT_LOGS", Inches(2.5), Inches(5.6), Inches(2.1), Inches(0.6))
+m_users = draw_chen_entity(slide3, "USERS", Inches(1.2), Inches(2.3), Inches(2.0), Inches(0.55))
+m_vol = draw_chen_entity(slide3, "VOLUNTEERS", Inches(3.8), Inches(2.3), Inches(2.1), Inches(0.55))
+m_imp = draw_chen_entity(slide3, "IMPACT_STATS", Inches(2.5), Inches(3.3), Inches(2.1), Inches(0.55))
+m_batch = draw_chen_entity(slide3, "FOOD_BATCHES", Inches(1.2), Inches(4.3), Inches(2.0), Inches(0.55))
+m_claim = draw_chen_entity(slide3, "CLAIMS", Inches(3.8), Inches(4.3), Inches(2.1), Inches(0.55))
+m_log = draw_chen_entity(slide3, "AUDIT_LOGS", Inches(1.2), Inches(5.4), Inches(2.0), Inches(0.55))
+m_admin = draw_chen_entity(slide3, "ADMIN", Inches(3.8), Inches(5.4), Inches(2.1), Inches(0.55))
 
 # Right Column: 4 Relationship Cards matching user's slide
 rel_cards = [
